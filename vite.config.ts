@@ -195,6 +195,10 @@ export default defineConfig(({ mode }) => ({
             },
           },
         ],
+        // Disable minification of the generated SW to avoid terser/crypto issue
+        // workbox-build uses terser which requires `crypto` global not available
+        // in Node 20+ on Netlify. Using 'development' mode disables minification.
+        mode: "development",
       },
       devOptions: {
         enabled: false,
